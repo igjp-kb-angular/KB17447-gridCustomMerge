@@ -1,0 +1,5 @@
+::ng-deep .igx-grid{
+ --row-hover-background:unset;
+ --row-hover-text-color:unset;
+ --row-selected-hover-background:var(--igx-grid-row-selected-background, var(--ig-secondary-50));
+}

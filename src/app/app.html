@@ -1,0 +1,29 @@
+<igx-grid #grid1 [data]="data" [width]="'100%'" [height]="'600px'" rowSelection="multiple" cellMergeMode="always"
+  [mergeStrategy]="perShipperMergeStrategy">
+  <igx-column field="OrderID" header="Order ID" [hidden]="true">
+  </igx-column>
+  <igx-column field="ShipperName" header="Shipper Name" width="200px" [merge]="true" [editable]="true" sortable="true">
+  </igx-column>
+  <igx-column field="ShipCountry" header="Ship Country" width="150px" [merge]="true" [editable]="true">
+  </igx-column>
+  <igx-column field="ShipCity" header="Ship City" width="150px" [merge]="true" [editable]="true">
+  </igx-column>
+  <igx-column field="Salesperson" header="Salesperson" width="250px" [merge]="true" [editable]="true" sortable="true">
+  </igx-column>
+  <igx-column field="Discontinued" header="Discontinued" width="100px" [merge]="true" [editable]="true" sortable="true">
+    <ng-template igxCell let-cell="cell" let-val>
+      @if (val) {
+      <img src="https://www.infragistics.com/angular-demos-lob/assets/images/grid/active.png" title="Continued"
+        alt="Continued" />
+      }
+      @if (!val) {
+      <img src="https://www.infragistics.com/angular-demos-lob/assets/images/grid/expired.png" title="Discontinued"
+        alt="Discontinued" />
+      }
+    </ng-template>
+  </igx-column>
+  <igx-column field="UnitPrice" header="Unit Price" width="150px" dataType="number">
+  </igx-column>
+  <igx-column field="Quantity" header="Quantity" width="150px" dataType="number" [editable]="true">
+  </igx-column>
+</igx-grid>
